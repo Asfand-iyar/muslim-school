@@ -1,194 +1,90 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Our Staff – THE MUSLIM SCHOOL</title>
-    <link rel="stylesheet" href="style.css">
-    <style>
-        .staff-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
-            gap: 30px;
-            margin-top: 30px;
-        }
-        /* Video container with flex layout */
-        .staff-video-section {
-            display: flex;
-            gap: 30px;
-            align-items: flex-start;
-            flex-wrap: wrap;
-            background: white;
-            padding: 25px;
-            border-radius: 16px;
-            margin: 20px 0;
-            box-shadow: 0 2px 8px rgba(0,0,0,0.05);
-        }
-        .staff-video-section .video-content {
-            flex: 1;
-            min-width: 250px;
-        }
-        .staff-video-section .video-content h2 {
-            color: #003057;
-            margin-bottom: 10px;
-        }
-        .staff-video-section .video-content p {
-            color: #4a627a;
-        }
-        .staff-video-section .video-player {
-            flex: 0 0 320px;
-            max-width: 100%;
-        }
-        .staff-video-section .video-player video {
-            width: 100%;
-            border-radius: 12px;
-            border: 3px solid #ffcd00;
-        }
-        @media (max-width: 700px) {
-            .staff-video-section {
-                flex-direction: column;
-            }
-            .staff-video-section .video-player {
-                flex: 1;
-                width: 100%;
-            }
-        }
-    </style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Our staff | The Muslim School</title>
+  <meta name="description" content="Meet the teachers and staff of The Muslim School, Nowshera City.">
+  <meta name="theme-color" content="#27146b">
+  <meta property="og:title" content="Our staff | The Muslim School">
+  <meta property="og:description" content="Meet the teachers and staff of The Muslim School, Nowshera City.">
+  <link rel="icon" href="images/logo.jpg">
+  <link rel="stylesheet" href="style.css">
+  <script>document.documentElement.classList.add('js')</script>
+  <script src="site.js" defer></script>
 </head>
 <body>
+<a class="skip" href="#main">Skip to content</a>
 
-<div class="top-bar">
-    <span>👩‍🏫 Meet Our Dedicated Staff</span>
-    <div><a href="apply.html">Apply Now</a></div>
-</div>
-
-<header class="main-header">
-    <div class="logo">
-        <img src="Logo School.jpeg" alt="THE MUSLIM SCHOOL Logo" class="logo-img">
-        <div class="logo-text">
-            <h1>THE MUSLIM SCHOOL</h1>
-            <p>Nowshera City | Excellence in Education since 1995</p>
-        </div>
-    </div>
-    <div class="contact-info">
-        📞 +92 345 9303156<br>
-        ✉️ info@muslimschool.edu.pk
-    </div>
+<header class="site-header">
+  <div class="wrap bar">
+    <a class="brand" href="index.html">
+      <img src="images/logo.jpg" alt="" width="66" height="66">
+      <div><b>The Muslim School</b><span>Nowshera City, since 1995</span></div>
+    </a>
+    <button class="menu-btn" aria-expanded="false" aria-controls="menu">Menu</button>
+    <nav class="menu" id="menu" aria-label="Main">
+      <a href="index.html">Home</a>
+      <a href="admissions.html">Admissions</a>
+      <a href="study.html" aria-current="page">Our staff</a>
+      <a href="student-affairs.html">Student affairs</a>
+      <a href="life.html">Campus life</a>
+      <a href="careers.html">Careers</a>
+      <a href="contact.html">Contact</a>
+      <a class="btn" href="apply.html">Apply</a>
+    </nav>
+  </div>
 </header>
 
-<nav>
-    <ul>
-        <li><a href="index.html">Home</a></li>
-        <li><a href="study.html">Our Staff</a></li>
+<main id="main">
+<div class="page-head"><div class="wrap"><h1>Our teachers and staff</h1><p>More than 30 qualified people teach and support our students.</p></div></div>
+<div class="section"><div class="wrap">
+<ul class="people">
+  <li><b>Dr. Ahmed Hassan</b> <span>Principal</span> <span>PhD in Education, 20+ years</span></li>
+  <li><b>Mr. Zaryab Khan</b> <span>Vice Principal</span> <span>M.Ed, 15+ years</span></li>
+  <li><b>Mr. Dauood Khan</b> <span>Head of Mathematics</span> <span>M.Sc Mathematics, 10+ years</span></li>
+  <li><b>Ms. Aisha Rahman</b> <span>Head of English</span> <span>MA English, 12+ years</span></li>
+  <li><b>Mr. Usama</b> <span>Science</span> <span>M.Sc Physics, 8+ years</span></li>
+  <li><b>Qari Mushtaq</b> <span>Islamiat and Quran</span> <span>Hafiz-e-Quran, 15+ years</span></li>
+  <li><b>Mr. Bilal Ahmed</b> <span>Computer Science</span> <span>BS CS, 7+ years</span></li>
+  <li><b>Ms. Sana Tariq</b> <span>Social Studies</span> <span>MA History, 10+ years</span></li>
+</ul>
+<p class="note">Want to teach here? <a href="careers.html">See our current openings</a>.</p>
+</div></div>
+
+<section class="band on-dark">
+  <div class="wrap">
+    <div>
+      <h2>Admissions are open for 2026–2027</h2>
+      <p>Apply online, or call the office and ask us anything.</p>
+    </div>
+    <div class="actions"><a class="btn btn-yellow" href="apply.html">Apply for admission</a> <a href="tel:+923459303156" style="color:#fff;font-weight:700">+92 345 9303156</a></div>
+  </div>
+</section>
+</main>
+
+<footer class="site-footer on-dark">
+  <div class="wrap">
+    <div class="foot">
+      <div>
+        <b>The Muslim School</b>
+        <p>Near DHQ Hospital, Nowshera City, Khyber Pakhtunkhwa</p>
+        <p><a href="https://www.google.com/maps/search/?api=1&amp;query=DHQ+Hospital+Nowshera">Find us on the map</a></p>
+      </div>
+      <ul>
         <li><a href="admissions.html">Admissions</a></li>
-        <li><a href="student-affairs.html">Student Affairs</a></li>
-        <li><a href="life.html">Campus Life</a></li>
+        <li><a href="admissions.html#fees">Fee rules</a></li>
+        <li><a href="student-affairs.html">Student affairs</a></li>
         <li><a href="careers.html">Careers</a></li>
-    </ul>
-</nav>
-
-<div class="container">
-    <div class="page-title">
-        <h1>Our Teachers & Staff</h1>
-        <p>Meet the dedicated educators behind our success. 30+ qualified professionals.</p>
+      </ul>
+      <ul>
+        <li><a href="tel:+923459303156">+92 345 9303156</a></li>
+        <li><a href="mailto:info@muslimschool.edu.pk">info@muslimschool.edu.pk</a></li>
+        <li><a href="https://www.tiktok.com/@the.muslim.school6">TikTok: @the.muslim.school6</a></li>
+      </ul>
     </div>
-
-    <!-- 🎬 STAFF INTRODUCTION VIDEO - SMALL & RIGHT ALIGNED -->
-    <div class="staff-video-section">
-        <div class="video-content">
-            <h2>🎥 Meet Our Teaching Team</h2>
-            <p>Watch this short introduction to meet our dedicated teachers and staff. Our team of 30+ qualified professionals is committed to providing the best education for your children.</p>
-            <p style="margin-top: 10px; font-size: 0.9rem; color: #4a627a;">📌 Video duration: 2 minutes</p>
-        </div>
-        <div class="video-player">
-            <video controls>
-                <source src="staff-intro.mp4" type="video/mp4">
-                Your browser does not support the video tag.
-            </video>
-        </div>
-    </div>
-
-    <div class="staff-grid">
-        <!-- Staff Member 1 -->
-        <div class="staff-card">
-            <img src="images/teacher1.jpg" alt="Principal">
-            <h3>Dr. Ahmed Hassan</h3>
-            <p>Principal</p>
-            <p>PhD in Education, 20+ years</p>
-        </div>
-        
-        <!-- Staff Member 2 -->
-        <div class="staff-card">
-            <img src="images/teacher2.jpg" alt="Vice Principal">
-            <h3>Mr. Zaryab Khan</h3>
-            <p>Vice Principal</p>
-            <p>M.Ed, 15+ years</p>
-        </div>
-        
-        <!-- Staff Member 3 -->
-        <div class="staff-card">
-            <img src="images/teacher3.jpg" alt="Head of Science">
-            <h3>Mr. Dauood Khan</h3>
-            <p>Head of Mathematics</p>
-            <p>M.Sc Mathematics, 10+ years</p>
-        </div>
-        
-        <!-- Staff Member 4 -->
-        <div class="staff-card">
-            <img src="images/teacher4.jpg" alt="English Teacher">
-            <h3>Ms. Aisha Rahman</h3>
-            <p>Head of English</p>
-            <p>MA English, 12+ years</p>
-        </div>
-        
-        <!-- Staff Member 5 -->
-        <div class="staff-card">
-            <img src="images/teacher5.jpg" alt="Science Teacher">
-            <h3>Mr. Usama</h3>
-            <p>Science Department</p>
-            <p>M.Sc Physics, 8+ years</p>
-        </div>
-        
-        <!-- Staff Member 6 -->
-        <div class="staff-card">
-            <img src="images/teacher6.jpg" alt="Islamiat Teacher">
-            <h3>Qari Mushtaq</h3>
-            <p>Islamiat & Quran</p>
-            <p>Hafiz-e-Quran, 15+ years</p>
-        </div>
-        
-        <!-- Staff Member 7 -->
-        <div class="staff-card">
-            <img src="images/teacher7.jpg" alt="Computer Teacher">
-            <h3>Mr. Bilal Ahmed</h3>
-            <p>Computer Science</p>
-            <p>BS CS, 7+ years</p>
-        </div>
-        
-        <!-- Staff Member 8 -->
-        <div class="staff-card">
-            <img src="images/teacher8.jpg" alt="Social Studies Teacher">
-            <h3>Ms. Sana Tariq</h3>
-            <p>Social Studies</p>
-            <p>MA History, 10+ years</p>
-        </div>
-    </div>
-
-    <p style="margin-top: 30px; text-align: center;">📌 We have 30+ qualified staff members. <a href="apply.html" class="btn">Join our team →</a></p>
-</div>
-
-<footer>
-    <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 20px;">
-        <div style="display: flex; align-items: center; gap: 10px;">
-            <img src="Logo School.jpeg" alt="Logo" style="height: 40px; width: auto;">
-            <span>© 2026 THE MUSLIM SCHOOL, Nowshera City</span>
-        </div>
-        <div>
-            <a href="#">Privacy Policy</a> | <a href="#">Contact</a>
-        </div>
-    </div>
-    <p style="margin-top: 15px;">📍 Main Campus: Near DHQ Hospital, Nowshera City | 📞 +92 345 9303156</p>
+    <p class="legal">© 2026 The Muslim School, Nowshera City</p>
+  </div>
 </footer>
-
 </body>
 </html>
