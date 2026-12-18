@@ -87,7 +87,7 @@ p { max-width: 66ch; }
 .pairs span:first-child { font-weight: 650; }
 .pairs [lang="ur"] { color: var(--green); font-size: 1.05rem; text-align: right; }
 .film video { width: 100%; aspect-ratio: 16 / 9; background: var(--indigo-deep); }
-.film p { font-size: .92rem; color: var(--muted); margin-top: .7rem; }
+.film p:not(.lead) { font-size: .92rem; color: var(--muted); margin-top: .7rem; }
 
 /* Closing band */
 .band { background: var(--green); color: #fff; }
