@@ -119,6 +119,7 @@ ol.rules li::before { content: counter(r); position: absolute; left: 0; font-wei
 .steps li { counter-increment: s; border-top: 4px solid var(--indigo); padding-top: .9rem; }
 .steps li::before { content: counter(s); display: block; font-size: 1.9rem; font-weight: 800; color: var(--indigo); line-height: 1.2; }
 .table-wrap { overflow-x: auto; }
+td a { overflow-wrap: anywhere; }
 table { width: 100%; border-collapse: collapse; }
 th, td { text-align: left; padding: .8rem 1rem .8rem 0; border-bottom: 1px solid var(--line); vertical-align: top; }
 thead th { color: var(--indigo); border-bottom: 2px solid var(--indigo); }
