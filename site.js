@@ -19,6 +19,10 @@ if (ladder) {
     const link = document.getElementById('pick-apply');
     link.href = 'apply.html?class=' + encodeURIComponent(b.dataset.name);
     link.textContent = 'Apply for ' + b.dataset.name;
+    const answer = document.querySelector('.answer');
+    answer.classList.remove('swap');
+    void answer.offsetWidth; // restart the animation
+    answer.classList.add('swap');
   }));
 }
 
@@ -29,3 +33,78 @@ const params = new URLSearchParams(location.search);
   const wanted = params.get(name);
   if (select && wanted && [...select.options].some((o) => o.value === wanted)) select.value = wanted;
 });
+
+// ---------- Motion ----------
+const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+// Header gets a shadow once the page is scrolled
+const onScroll = () => document.documentElement.classList.toggle('scrolled', scrollY > 30);
+addEventListener('scroll', onScroll, { passive: true });
+onScroll();
+
+// Announcement strip: pause button
+const ticker = document.querySelector('.ticker');
+if (ticker && !calm) {
+  const btn = ticker.querySelector('.ticker-btn');
+  btn.hidden = false;
+  btn.addEventListener('click', () => { btn.textContent = ticker.classList.toggle('stopped') ? 'Play' : 'Pause'; });
+}
+
+// Blocks rise into place, and numbers count up, when they come into view
+if (!calm && 'IntersectionObserver' in window) {
+  const show = new IntersectionObserver((entries) => entries.forEach((e) => {
+    if (!e.isIntersecting) return;
+    show.unobserve(e.target);
+    e.target.classList.add('go');
+    e.target.classList.remove('wait');
+    e.target.querySelectorAll('[data-count]').forEach(countUp);
+  }), { rootMargin: '0px 0px -8% 0px' });
+
+  const groups = '.facts p, .ladder, .answer, .section h2, .section .lead, .film, .pairs li, .stage .slides, .steps li, .columns > *, .people li, .rules li, .table-wrap, .note, .split > div > p, form, .band .wrap > *';
+  document.querySelectorAll(groups).forEach((el) => {
+    if (el.getBoundingClientRect().top < innerHeight && !el.matches('.facts p')) return;
+    if (el.parentElement.closest('.wait')) return;
+    const order = [...el.parentElement.children].indexOf(el);
+    el.style.setProperty('--d', Math.min(order, 6) * 0.07 + 's');
+    el.classList.add('wait');
+    show.observe(el);
+  });
+}
+function countUp(el) {
+  const end = +el.dataset.count, from = +(el.dataset.from || 0), start = performance.now();
+  const step = (now) => {
+    const t = Math.min(1, (now - start) / 1300);
+    el.textContent = Math.round(from + (end - from) * (1 - (1 - t) ** 3)) + (t === 1 ? el.dataset.suffix || '' : '');
+    if (t < 1) requestAnimationFrame(step);
+  };
+  requestAnimationFrame(step);
+}
+
+// Photo slideshow
+const slides = [...document.querySelectorAll('.slide')];
+if (slides.length) {
+  const box = document.querySelector('.slides');
+  const nav = document.querySelector('.slide-nav');
+  const bars = nav.querySelector('.slide-bars');
+  const pause = nav.querySelector('.slide-pause');
+  bars.innerHTML = '<i></i>'.repeat(slides.length);
+  nav.hidden = false;
+  let at = 0, timer, playing = !calm, seen = false;
+  const go = (n) => {
+    at = (n + slides.length) % slides.length;
+    slides.forEach((s, i) => s.classList.toggle('on', i === at));
+    [...bars.children].forEach((b, i) => { b.className = i < at ? 'done' : i === at ? 'now' : ''; });
+    clearTimeout(timer);
+    const auto = playing && seen && !document.hidden;
+    bars.classList.toggle('auto', auto);
+    if (auto) timer = setTimeout(() => go(at + 1), 5500);
+    pause.textContent = playing ? 'Pause' : 'Play';
+  };
+  nav.querySelectorAll('[data-go]').forEach((b) => b.addEventListener('click', () => { playing = false; go(at + +b.dataset.go); }));
+  pause.addEventListener('click', () => { playing = !playing; go(at); });
+  document.addEventListener('visibilitychange', () => go(at));
+  if ('IntersectionObserver' in window) {
+    new IntersectionObserver(([e]) => { if (seen !== e.isIntersecting) { seen = e.isIntersecting; go(at); } }, { threshold: 0.3 }).observe(box);
+  }
+  go(0);
+}
