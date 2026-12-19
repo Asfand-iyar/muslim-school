@@ -38,9 +38,29 @@ const params = new URLSearchParams(location.search);
 const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 // Header gets a shadow once the page is scrolled
-const onScroll = () => document.documentElement.classList.toggle('scrolled', scrollY > 30);
+const progress = document.createElement('i');
+progress.className = 'progress';
+if (!calm) document.querySelector('.site-header').append(progress);
+const onScroll = () => {
+  document.documentElement.classList.toggle('scrolled', scrollY > 30);
+  const room = document.documentElement.scrollHeight - innerHeight;
+  progress.style.transform = `scaleX(${room > 0 ? Math.min(1, scrollY / room) : 0})`;
+};
 addEventListener('scroll', onScroll, { passive: true });
 onScroll();
+
+// Home page: change the photo behind the school name, and stop with the Pause button
+const photos = [...document.querySelectorAll('.hero-photos img')];
+if (photos.length && !calm) {
+  let n = 0;
+  setInterval(() => {
+    if (document.hidden || document.querySelector('.ticker.stopped')) return;
+    photos[n].classList.remove('on');
+    n = (n + 1) % photos.length;
+    photos[n].loading = 'eager';
+    photos[n].classList.add('on');
+  }, 6500);
+}
 
 // Announcement strip: pause button
 const ticker = document.querySelector('.ticker');
