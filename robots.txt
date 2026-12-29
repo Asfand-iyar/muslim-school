@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+Disallow: /international.html
+
+Sitemap: https://themuslimschool.edu.pk/sitemap.xml
