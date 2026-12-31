@@ -80,9 +80,9 @@ if (!calm && 'IntersectionObserver' in window) {
     e.target.querySelectorAll('[data-count]').forEach(countUp);
   }), { rootMargin: '0px 0px -8% 0px' });
 
-  const groups = '.facts p, .ladder, .answer, .section h2, .section .lead, .film, .pairs li, .stage .slides, .steps li, .columns > *, .people li, .rules li, .table-wrap, .note, .split > div > p, form, .band .wrap > *';
+  const groups = '.facts p, .moment, .cards a, .notices article, .gallery figure, .principal, .welcome > div, .ladder, .answer, .section h2, .section .lead, .film, .pairs li, .stage .slides, .steps li, .columns > *, .people li, .rules li, .table-wrap, .note, .split > div > p, form, .band .wrap > *';
   document.querySelectorAll(groups).forEach((el) => {
-    if (el.getBoundingClientRect().top < innerHeight && !el.matches('.facts p')) return;
+    if (el.getBoundingClientRect().top < innerHeight) return;
     if (el.parentElement.closest('.wait')) return;
     const order = [...el.parentElement.children].indexOf(el);
     el.style.setProperty('--d', Math.min(order, 6) * 0.07 + 's');
