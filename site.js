@@ -128,3 +128,8 @@ if (slides.length) {
   }
   go(0);
 }
+
+// hero film: stop for people who prefer less motion
+document.querySelectorAll('.hero-film video').forEach(v => {
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) { v.removeAttribute('autoplay'); v.pause(); }
+});
