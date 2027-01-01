@@ -321,3 +321,18 @@ input[type="file"] { padding: .5rem; font-size: .95rem; }
 .independent { font-weight: 600; color: var(--navy) !important; border-left: 3px solid var(--gold); padding-left: 1rem; }
 .topbar .phones { display: inline !important; color: #fff; }
 @media (max-width: 600px) { .topbar a[href="contact.html"] { display: none; } }
+/* show the whole photo on phones */
+@media (max-width: 860px) {
+  .moment, .moment.small { min-height: 0; aspect-ratio: 16 / 11; }
+  .moment img { object-position: center 30%; }
+  .moment::after { background: linear-gradient(180deg, transparent 55%, rgba(20, 30, 68, .88) 100%); }
+  .moment b { font-size: 1.5rem; }
+  .moment span { font-size: .92rem; }
+}
+@media (max-width: 860px) {
+  .moment, .moment.small { aspect-ratio: auto; background: var(--navy); }
+  .moment img { position: static; width: 100%; height: auto; aspect-ratio: 16 / 10; object-position: center 30%; }
+  .moment::after { display: none; }
+  .moment span { position: static; display: block; padding: 1rem 1.2rem 1.2rem; }
+}
+@media (min-width: 861px) { .moment:not(.small) { min-height: 27rem; } }
