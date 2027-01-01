@@ -319,3 +319,5 @@ input[type="file"] { padding: .5rem; font-size: .95rem; }
 @media print { .wait { opacity: 1; transform: none; } }
 .center { max-width: none; }
 .independent { font-weight: 600; color: var(--navy) !important; border-left: 3px solid var(--gold); padding-left: 1rem; }
+.topbar .phones { display: inline !important; color: #fff; }
+@media (max-width: 600px) { .topbar a[href="contact.html"] { display: none; } }
